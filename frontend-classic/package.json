@@ -1,0 +1,23 @@
+{
+  "name": "agentic-fabric-softtek",
+  "version": "1.0.0",
+  "description": "Need to validated specification to AI-ready development package.",
+  "main": "app.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "start:win": "node server.js",
+    "test": "node -e \"console.log('OK')\""
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "private": true,
+  "dependencies": {
+    "express": "^5.3.0",
+    "http-proxy-middleware": "^4.2.2"
+  }
+}

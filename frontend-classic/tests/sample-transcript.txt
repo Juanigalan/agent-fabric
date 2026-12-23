@@ -1,0 +1,8 @@
+Cliente: Hoy recibimos reclamos por correo y por el portal. Los analistas descargan los documentos, buscan el caso en ServiceNow y revisan todo manualmente.
+
+Cliente: Queremos reducir el tiempo de análisis inicial y detectar documentación faltante. Manejamos cerca de 3.000 reclamos mensuales. Los usuarios serán analistas de reclamos y supervisores.
+
+Cliente: La solución debe consultar ServiceNow y SharePoint. En la primera etapa será solo lectura: una persona debe aprobar cualquier recomendación antes de actualizar un caso. La información sensible no puede salir de nuestra nube.
+
+Consultor: ¿Cómo mediremos el resultado?
+Cliente: Tiempo promedio de análisis, porcentaje de reclamos con documentación incompleta detectados y porcentaje de recomendaciones aceptadas.

@@ -1,0 +1,55 @@
+{
+  "description": "10 transcripciones ficticias con resultado esperado por campo. Se usan para medir precisión (lo extraído es correcto) y recall (lo esperado se encontró). Regla dura: ningún valor extraído sin cita en el texto.",
+  "cases": [
+    {
+      "id": "T01",
+      "transcript": "Cliente: Recibimos reclamos por correo. Los analistas buscan el caso en ServiceNow y revisan todo a mano. Queremos reducir el tiempo de análisis inicial. Manejamos cerca de 3.000 reclamos mensuales.",
+      "expected": { "systems": ["ServiceNow"], "volume": "3.000 reclamos mensuales", "channels": ["Correo"], "goalVerb": "reducir" }
+    },
+    {
+      "id": "T02",
+      "transcript": "Cliente: La solución debe consultar SharePoint y Salesforce. Solo lectura en la primera etapa. Una persona aprueba cualquier recomendación antes de actualizar un caso.",
+      "expected": { "systems": ["SharePoint", "Salesforce"], "readOnly": true, "approval": true }
+    },
+    {
+      "id": "T03",
+      "transcript": "Cliente: Los supervisores necesitan ver el estado de cada factura. Procesamos unas 800 facturas diarias en SAP. La información sensible no puede salir de nuestra nube.",
+      "expected": { "systems": ["SAP"], "volume": "800 facturas diarias", "sensitiveInCloud": true, "users": ["supervisores"] }
+    },
+    {
+      "id": "T04",
+      "transcript": "Cliente: Queremos automatizar la carga de documentos en Dynamics 365. Hoy lo hacen los operadores a mano, unos 500 documentos por semana.",
+      "expected": { "systems": ["Dynamics 365"], "volume": "500 documentos por semana", "goalVerb": "automatizar", "users": ["operadores"] }
+    },
+    {
+      "id": "T05",
+      "transcript": "Cliente: El problema es que los reclamos se pierden entre el correo y el portal. Detectar documentación faltante sería clave. Tiempo promedio de análisis: hoy 2 días.",
+      "expected": { "channels": ["Correo", "Portal"], "goalVerb": "detectar", "metric": "Tiempo promedio" }
+    },
+    {
+      "id": "T06",
+      "transcript": "Cliente: Necesitamos que los auditores vean el historial de decisiones. No tenemos nada documentado sobre las reglas de aprobación.",
+      "expected": { "users": ["auditores"], "rulesDocumented": false }
+    },
+    {
+      "id": "T07",
+      "transcript": "Consultor: ¿Cuál es el alcance? Cliente: Por ahora solo ingesta y resumen. Fuera de alcance: reemplazar ServiceNow y resolver casos de forma autónoma.",
+      "expected": { "scopeIncludes": ["ingesta", "resumen"], "outOfScope": ["reemplazar ServiceNow", "resolver casos"] }
+    },
+    {
+      "id": "T08",
+      "transcript": "Cliente: Usamos Oracle para inventario y queremos mejorar la precisión del stock. No medimos la precisión hoy.",
+      "expected": { "systems": ["Oracle"], "goalVerb": "mejorar", "metric": null }
+    },
+    {
+      "id": "T09",
+      "transcript": "Cliente: Hay datos de salud de pacientes en los formularios. Deben quedar en nuestra nube privada. Queremos acelerar la revisión de solicitudes en Workday.",
+      "expected": { "systems": ["Workday"], "sensitiveInCloud": true, "goalVerb": "acelerar" }
+    },
+    {
+      "id": "T10",
+      "transcript": "Cliente: No sabemos todavía cuánto tiempo tarda cada caso ni cuántos hay. Lo queremos definir en la próxima reunión.",
+      "expected": { "volume": null, "metric": null, "systemsDetected": 0 }
+    }
+  ]
+}

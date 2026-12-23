@@ -1,0 +1,73 @@
+### Login
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@softtek.demo"
+}
+
+### Get current user
+GET http://localhost:8080/api/users/me
+Authorization: Bearer {{token}}
+
+### List projects
+GET http://localhost:8080/api/projects
+Authorization: Bearer {{token}}
+
+### Create project
+POST http://localhost:8080/api/projects
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Santander Onboarding",
+  "description": "Automatización de onboarding de empleados",
+  "templateKey": "banking"
+}
+
+### List initiatives by project
+GET http://localhost:8080/api/initiatives/project/{{projectId}}
+Authorization: Bearer {{token}}
+
+### Create initiative
+POST http://localhost:8080/api/initiatives
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "projectId": "{{projectId}}",
+  "code": "ONB-001",
+  "title": "Onboarding digital"
+}
+
+### Get current revision
+GET http://localhost:8080/api/revisions/initiative/{{initiativeId}}/current
+Authorization: Bearer {{token}}
+
+### Update fields
+PATCH http://localhost:8080/api/revisions/{{revisionId}}/fields
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "fields": "{\"problem.text\":\"El cliente quiere automatizar onboarding\"}",
+  "openItems": "[{\"text\":\"¿Cuántos usuarios?\"}]"
+}
+
+### Publish revision
+POST http://localhost:8080/api/revisions/{{revisionId}}/publish
+Authorization: Bearer {{token}}
+
+### Submit approval
+POST http://localhost:8080/api/approvals/revision/{{revisionId}}/role/BUSINESS
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "decision": "APPROVED",
+  "comment": "OK"
+}
+
+### Check Ready to Build
+GET http://localhost:8080/api/approvals/revision/{{revisionId}}/ready-to-build
+Authorization: Bearer {{token}}

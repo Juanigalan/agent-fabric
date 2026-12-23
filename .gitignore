@@ -1,0 +1,26 @@
+# Node
+frontend-classic/node_modules/
+frontend-classic/npm-debug.log*
+frontend-classic/.env
+
+# Java
+backend/target/
+backend/.mvn/wrapper/maven-wrapper.jar
+backend/.classpath
+backend/.project
+backend/.settings/
+backend/*.iml
+backend/.idea/
+
+# IDEs
+.idea/
+*.iml
+*.iws
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

@@ -1,0 +1,47 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:agentic_fabric;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;CASE_INSENSITIVE_IDENTIFIERS=TRUE
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+  flyway:
+    enabled: false
+
+security:
+  jwt:
+    secret: test-secret-key-must-be-at-least-32-characters-long
+    expiration-ms: 3600000
+    issuer: test-issuer
+    audience: test-audience
+
+ai:
+  provider: ${AI_PROVIDER:groq}
+  ollama:
+    url: http://127.0.0.1:11434
+    model: gemma:2b
+  gcp:
+    project: ${GCP_PROJECT_ID:}
+    location: ${GCP_LOCATION:us-central1}
+    model: meta/llama-3.1-70b-instruct-maas
+  gemini:
+    api-key: ${GEMINI_API_KEY:}
+    model: gemini-1.5-flash
+  groq:
+    api-key: ${GROQ_API_KEY:}
+    model: ${GROQ_MODEL:llama-3.1-70b-versatile}
+    url: https://api.groq.com/openai/v1/chat/completions
+  together:
+    api-key: ${TOGETHER_API_KEY:}
+    model: ${TOGETHER_MODEL:meta-llama/Llama-3.1-70B-Instruct-Turbo}
+    url: https://api.together.xyz/v1/chat/completions
+
+logging:
+  level:
+    com.softtek.agentic.fabric: DEBUG
