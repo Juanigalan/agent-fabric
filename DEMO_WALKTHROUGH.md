@@ -1,89 +1,74 @@
-# Agentic Fabric MVP · Guion de demo (5-7 minutos)
+# Agentic Fabric · Guion de demo del rediseño Santander (5-7 minutos)
 
-**Proyecto demo:** Gestión de solicitudes internas  
-**Objetivo:** mostrar el recorrido Discovery → Analysis → Genesis → Implementation → Validation → Closure con el caso ficticio de modernización de un proceso legacy.
+**Proyecto demo:** CBS Clearing  
+**Objetivo:** mostrar el nuevo espacio de entrega con el diseño Santander: Génesis, Business Model y Go-Fabric!, incluyendo tableros Kanban, entregables, motor de arquitectura y editor de diagramas.
 
 ## 1. Inicio y selección de perfil (30 s)
 
 1. Abrir `http://localhost:3000`.
-2. Ver el banner **DEMO / DATOS FICTICIOS**.
-3. Seleccionar un perfil, por ejemplo **Analista / Orquestador**.
-   - Resultado: se carga automáticamente el proyecto demo.
+2. Ver el login con el logo Santander y el texto "ESPACIO DE ENTREGA".
+3. Seleccionar **Arquitecto**.
+4. Resultado: carga el proyecto CBS Clearing en Génesis.
 
-## 2. Dashboard (45 s)
+## 2. Génesis principal (90 s)
 
-1. Mostrar el Dashboard.
-2. Señalar:
-   - Proyecto actual y modo **SIMULADO**.
-   - Etapas completadas (5/6).
-   - Aprobación pendiente en **Validation**.
-   - Tabla de conexiones con etiquetas REAL / SIMULADO / PENDIENTE.
-3. Hacer clic en **Ver etapas** o en la barra lateral.
+1. Mostrar el header global: proyecto `CBS Clearing`, Devin conectado, rol.
+2. Señalar la barra de etapas: Resumen, Discovery, Génesis (activa), Business Model, Go-Fabric!.
+3. Mostrar las pestañas `Trabajo`, `Estado y actividad`, `Observaciones del equipo`.
+4. En `Trabajo`:
+   - Tarjeta **Paquete de arquitectura** con recomendación de Devin.
+   - Filas: Tablero de Génesis, Entregables de Génesis, Motor de Inteligencia Arquitectónica.
+   - Panel derecho: Documentos .md y diagramas.
+5. Clic en **Ver entregables ›**.
 
-## 3. Discovery (1 min)
+## 3. Entregables de Génesis (60 s)
 
-1. Navegar a **Discovery**.
-2. Explicar:
-   - Pregunta central: *¿Qué necesitamos comprender o resolver?*
-   - Necesidad, alcance y restricciones editables.
-   - Contrato de investigación a Devin con ID, alcance, preguntas y restricciones.
-3. Mostrar los entregables visuales `01_Requirement.md` y `02_Discovery_Plan.md`.
-4. Avanzar a **Analysis** (ya aprobado en el demo).
+1. Modal con título "Entregables de Génesis".
+2. Indicador "Etapa completada" y resumen "4 de 4 aprobados".
+3. Tablero Kanban con 6 entregables en "Listos".
+4. Cerrar modal.
 
-## 4. Analysis (1 min)
+## 4. Motor de Inteligencia Arquitectónica (60 s)
 
-1. Mostrar hallazgos técnicos con archivo, método y líneas ficticias.
-2. Mostrar reglas de negocio identificadas.
-3. Explicar el ciclo de iteración:
-   - Copilot solicita investigación inicial.
-   - Devin entrega hallazgos.
-   - Copilot detecta vacío (notificador) y pide **iteración focalizada** (AF-TASK-002).
-   - Devin profundiza y completa.
-4. Mostrar botón de aprobación (ya aprobado en demo).
+1. Desde Génesis, clic en **Abrir motor ›**.
+2. Mostrar el resumen superior: `PROPOSED · 1 componente · 0 relaciones · 0 errores · 1 advertencia`.
+3. Navegar por las 5 pestañas: Modelo y grafo, Validación, Impacto, Diagramas, Decisiones.
+4. En Modelo y grafo: grafo con un nodo y lista de componentes expandible.
+5. Cerrar modal.
 
-## 5. Genesis (45 s)
+## 5. Tablero Kanban de Génesis (45 s)
 
-1. Navegar a **Genesis**.
-2. Mostrar arquitectura actual vs. objetivo.
-3. Mostrar decisiones de diseño aprobadas.
-4. Explicar el diagrama conceptual y la estrategia de transición.
+1. Desde Génesis, clic en **Ver tablero ›**.
+2. Mostrar 5 columnas: Listos, Por completar, Devin trabajando, Para Copilot, Sin iniciar.
+3. Filtrar con el buscador.
+4. Clic en una tarjeta para ver detalle en modal.
+5. Cerrar modal.
 
-## 6. Implementation (45 s)
+## 6. Business Model (90 s)
 
-1. Navegar a **Implementation**.
-2. Mostrar backlog de cambios autorizados con agente responsable.
-3. Explicar el contrato de ejecución y los límites de alcance.
-4. Enfatizar que las ejecuciones son demo.
+1. Avanzar a **Business Model** desde la barra de etapas.
+2. Mostrar subtabs: Modelo, Entidades y atributos, Diagramas, Tablero.
+3. En **Modelo**:
+   - Propuesta de modelo, versión 1, origen del archivo.
+   - Estado "Aprobado".
+   - Acciones: Editar modelo aprobado, Refinar con Devin, Más acciones.
+4. En **Entidades y atributos**:
+   - Buscador, listado de entidades, botón Descargar SQL para H2.
+   - Advertencia sobre revisión del script.
+5. En **Diagramas**:
+   - Editor con lienzo claro, nodos, conectores, toolbar (Agregar, zoom, Guardar borrador).
+6. En **Tablero**: Kanban de Business Model.
 
-## 7. Validation (1 min)
+## 7. Go-Fabric! (45 s)
 
-1. Navegar a **Validation**.
-2. Mostrar matriz requisito → criterio → prueba → resultado.
-3. Señalar que la prueba de seguridad está **No ejecutada**.
-4. Aprobar la validación con el botón **Aceptar validación**.
-5. Confirmar que el proyecto avanza a **Closure**.
+1. Avanzar a **Go-Fabric!**.
+2. Mostrar:
+   - Coordinación de Go-Fabric! con buscador y resumen del tablero.
+   - Solicitud para Devin con textarea y botón.
+3. Escribir una solicitud de ejemplo y enviarla.
 
-## 8. Closure (30 s)
+## 8. Cierre (30 s)
 
-1. Navegar a **Closure**.
-2. Mostrar resumen de alcance, evidencias y riesgos residuales.
-3. Mostrar conocimiento reutilizable.
-4. Cerrar el proyecto con **Aceptar y cerrar proyecto**.
-
-## 9. Trazabilidad, evidencias y prototipo (1-2 min)
-
-1. Ir a **Trazabilidad**:
-   - Mostrar grafo de relaciones.
-   - Seleccionar un elemento y ver sus relaciones.
-2. Ir a **Evidencias y conocimiento**:
-   - Listar entregables.
-   - Descargar JSON o Markdown demo.
-3. Ir a **Prototipo navegable**:
-   - Recorrer las 4 pantallas: listado, alta, detalle, aprobación.
-   - Registrar un comentario o solicitud de cambio vinculada a un requisito.
-
-## Cierre
-
-- Recalcar que todo es **demo / datos ficticios**.
-- Señalar que el backend Java y la integración real Copilot-Devin están **pendientes**.
-- Mostrar que no se ejecutaron acciones reales contra sistemas externos.
+1. Recorrer Estado y actividad y Observaciones del equipo.
+2. Resaltar que todo es **demo con datos ficticios** y no afecta sistemas reales.
+3. Mencionar que backend Java permanece pendiente de integración.

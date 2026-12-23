@@ -2,40 +2,49 @@
 
 **Rama:** `mvp/agentic-fabric-rediseno`  
 **Fecha:** 23 de diciembre de 2026  
-**Documentos de referencia:** `Agentic_Fabric.md` (Marcelo Ignacio Araya Cabello), `AGENTIC_FABRIC_RED_DISENO_MVP_FRIDA.md`, `PROMPT_EJECUCION_FRIDA.md`.
+**Documentos de referencia:**
+- `Agentic_Fabric.md` (Marcelo Ignacio Araya Cabello)
+- `AGENTIC_FABRIC_RED_DISENO_MVP_FRIDA.md`
+- `PROMPT_EJECUCION_FRIDA.md`
+- `design.md` y capturas del paquete `Descargar paquete completo para Devin.zip`
 
 ## Alcance del MVP
 
-Rediseño integral del frontend de Agentic Fabric para el flujo **Discovery → Analysis → Genesis → Implementation → Validation → Closure**, con un caso demo navegable de gestión de solicitudes internas.
+Rediseño visual del frontend de Agentic Fabric al diseño Santander aprobado: tema oscuro, proyecto CBS Clearing, header global, barra de etapas (Resumen, Discovery, Génesis, Business Model, Go-Fabric!), espacio de proyecto con tabs (Trabajo / Estado y actividad / Observaciones del equipo), y vistas de Génesis, Business Model y Go-Fabric!.
 
-| Capacidad | Ubicación UI | Origen documento maestro | Estado | REAL / SIMULADO / PENDIENTE | Evidencia de prueba | Limitación |
+| Capacidad | Ubicación UI | Origen | Estado | REAL / SIMULADO / PENDIENTE | Evidencia de prueba | Limitación |
 |---|---|---|---|---|---|---|
-| Selección de perfil / rol | Login | Roles de interfaz sugeridos en §8 del rediseño | Existente/reescrita | SIMULADO | Visual | No controla permisos reales |
-| Dashboard con proyecto actual | `/dashboard` | §3 Mapa de experiencia | Nueva | SIMULADO | Visual | No conecta con backend Java |
-| Navegación de 6 etapas | Barra lateral y barra de progreso | §4 Seis etapas | Nueva | SIMULADO | Visual | Estados editables solo en demo |
-| Discovery: intake y contrato a Devin | `/project` → Discovery | §6 Fase 1-2 | Nueva | SIMULADO | Visual | Repositorio y evidencias ficticios |
-| Analysis: hallazgos, reglas e iteración | `/project` → Analysis | §7 Ciclo de iteración | Nueva | SIMULADO | Visual | Hallazgos no provienen de código real |
-| Genesis: diseño objetivo y decisiones | `/project` → Genesis | §8 Genesis | Nueva | SIMULADO | Visual | Diagrama ilustrativo |
-| Implementation: backlog y contrato | `/project` → Implementation | §9 Implementation | Nueva | SIMULADO | Visual | No ejecuta cambios reales |
-| Validation: matriz de pruebas | `/project` → Validation | §10 Validation | Nueva | SIMULADO | Visual | Pruebas no ejecutadas realmente |
-| Closure: resumen y conocimiento | `/project` → Closure | §11 Gestión del conocimiento | Nueva | SIMULADO | Visual | Cierre solo afecta estado local |
-| Ciclo Copilot-Devin con contratos | `/tasks` | §5 Contrato de comunicación | Nueva | SIMULADO | Visual | No hay agentes reales |
-| Trazabilidad básica (tabla + grafo) | `/traceability` | §11.2 Identificadores, Anexo D | Nueva | SIMULADO | Visual | Relaciones precargadas en demo |
-| Evidencias y conocimiento | `/evidence` | §11 Gestión del conocimiento | Nueva | SIMULADO | Descarga JSON/Markdown demo | Exportación ilustrativa |
-| Prototipo navegable 4 pantallas | `/prototype` | §7 Prototipo navegable | Nueva | SIMULADO | Visual + comentarios | Estado local, no backend |
-| Persistencia local | localStorage | §11 Persistencia | Reutilizada | REAL | Guarda/restaura estado | Solo en el navegador actual |
-| Servidor Express de desarrollo | `server.js` | README anterior | Reutilizado | REAL | Inicia en puerto 3000 | Proxy a backend no activo |
-| Integración con backend Java | - | Backend existente | Existente | PENDIENTE | No probado | Requiere Java 21 + base de datos |
-| Exportación de paquete ZIP | - | Función anterior | PENDIENTE | PENDIENTE | - | No se reutilizó JSZip en esta versión |
+| Tema oscuro Santander | Todo el frontend | `design.md` §1 | Nueva | SIMULADO | Visual | Tokens aplicados sobre demo |
+| Header global con proyecto CBS Clearing | Header | `design.md` §2 | Nueva | SIMULADO | Visual | Selector de proyecto deshabilitado |
+| Barra de progreso de etapas | Debajo del header | `design.md` §2 | Nueva | SIMULADO | Visual | Progreso estático en demo |
+| Vista Génesis principal | `/` con stage=genesis | `edit_directamente_la_ltima_imagen_cf97bce1dd.png` | Nueva | SIMULADO | Captura | Datos ficticios |
+| Resumen expandible de entregables | Modal Entregables | `gener_una_imagen_horizontal_3_164e5db217.png` | Nueva | SIMULADO | Captura | Botón expandible vía toast en demo |
+| Tablero Kanban de Génesis | Modal Kanban | `edit_the_last_generated_image_ccfcd4e275.png` | Nueva | SIMULADO | Captura | Datos estáticos |
+| Motor de Inteligencia Arquitectónica | Modal Motor | `edit_la_ltima_maqueta_de_426962badf.png` | Nueva | SIMULADO | Captura | Grafo estático |
+| Business Model Modelo | subtab model | `edit_la_ltima_maqueta_visible_ceae655449.png` | Nueva | SIMULADO | Captura | Datos ficticios |
+| Entidades y atributos | subtab entities | `gener_una_imagen_panor_mica_c116c40187.png` | Nueva | SIMULADO | Captura | 4 entidades demo |
+| Editor de diagramas | subtab diagrams | `edit_directamente_la_ltima_imagen_b61456c826.png` | Nueva | SIMULADO | Captura | No editable en demo |
+| Go-Fabric | stage gofabric | `edit_directamente_la_ltima_imagen_22cd4b00f6.png` | Nueva | SIMULADO | Captura | Solicitud a Devin simulada |
+| Persistencia local | localStorage | App existente | Reutilizada | REAL | Prueba manual | Solo preferencias de UI |
+| Servidor Express | `server.js` | App existente | Reutilizado | REAL | `npm start` funciona | Sirve archivos estáticos |
+| Backend Java | `backend/` | App existente | Sin cambios | PENDIENTE | No probado | No integrado al frontend |
 
-## Leyenda
+## Comandos para ejecutar
 
-- **REAL:** funciona con recursos locales reales (servidor, localStorage, lógica de UI).
-- **SIMULADO:** datos y comportamiento son ficticios, ilustrativos, no afectan sistemas externos.
-- **PENDIENTE:** no implementado o no verificado en este MVP.
+```bash
+cd "C:\Users\juan.galan\Downloads\agentic-fabric-softtek 2\agentic-fabric-enterprise\frontend-classic"
+npm start
+```
 
-## Notas
+Abrir `http://localhost:3000`.
 
-- Todo el contenido del proyecto demo lleva la etiqueta **DEMO / DATOS FICTICIOS**.
-- No se ejecutan acciones reales contra sistemas externos desde el modo demo.
-- Las referencias a archivos, clases y líneas de código son inequívocamente ficticias.
+## URLs de demo
+
+- Génesis: `http://localhost:3000/?autostart=architect&stage=genesis&section=work`
+- Entregables: `http://localhost:3000/?autostart=architect&stage=genesis&section=work&modal=deliverables`
+- Motor: `http://localhost:3000/?autostart=architect&stage=genesis&section=work&modal=motor`
+- Kanban: `http://localhost:3000/?autostart=architect&stage=genesis&section=work&modal=kanban`
+- Business Model Modelo: `http://localhost:3000/?autostart=architect&stage=business&section=work&subtab=model`
+- Entidades: `http://localhost:3000/?autostart=architect&stage=business&section=work&subtab=entities`
+- Diagramas: `http://localhost:3000/?autostart=architect&stage=business&section=work&subtab=diagrams`
+- Go-Fabric: `http://localhost:3000/?autostart=analyst&stage=gofabric&section=work`

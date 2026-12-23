@@ -5,72 +5,52 @@
 
 ## Resumen
 
-Rediseño integral del frontend de Agentic Fabric para adoptar el flujo de seis etapas definido en `Agentic_Fabric.md`: Discovery, Analysis, Genesis, Implementation, Validation y Closure.
+Rediseño visual integral del frontend de Agentic Fabric al diseño Santander especificado en `design.md` del paquete `Descargar paquete completo para Devin.zip`, manteniendo el flujo de ingeniería asistida por agentes.
+
+## Cambios principales
+
+- Tema oscuro Santander con tokens de color (#181C22, #222831, #B51F32, #8FB3C9, etc.).
+- Header global con logo Santander, selector de proyecto CBS Clearing, Devin conectado y rol.
+- Barra de progreso de etapas: Resumen, Discovery, Génesis, Business Model, Go-Fabric!.
+- Espacio de proyecto con tabs: Trabajo, Estado y actividad, Observaciones del equipo.
+- Vista Génesis: Paquete de arquitectura, Tablero, Entregables, Motor, Documentos .md y diagramas.
+- Modal Entregables de Génesis: Kanban con 6 entregables y resumen expandible.
+- Modal Motor de Inteligencia Arquitectónica: 5 pestañas, grafo y lista de componentes.
+- Modal Tablero Kanban de Génesis: 5 columnas con buscador.
+- Business Model: subtabs Modelo, Entidades y atributos, Diagramas, Tablero.
+- Editor de diagramas con lienzo claro, nodos, conectores y toolbar.
+- Go-Fabric!: Coordinación, tablero y solicitud a Devin.
+- Demo marcado como SIMULADO / DATOS FICTICIOS en todo momento.
 
 ## Archivos modificados
 
-### Frontend (`frontend-classic/`)
+| Archivo | Cambio |
+|---|---|
+| `frontend-classic/index.html` | Reescrito para cargar nuevo tema |
+| `frontend-classic/styles.css` | Reescrito con tema oscuro Santander |
+| `frontend-classic/app.js` | Reescrito con nuevo layout y vistas |
+| `frontend-classic/README.md` | Actualizado con instrucciones de demo |
+| `frontend-classic/index-mvp-v1.html` | Archivo MVP v1 renombrado |
+| `frontend-classic/styles-mvp-v1.css` | Archivo MVP v1 renombrado |
+| `frontend-classic/app-mvp-v1.js` | Archivo MVP v1 renombrado |
+| `IMPLEMENTATION_STATUS.md` | Actualizado con estado del rediseño Santander |
+| `DEMO_WALKTHROUGH.md` | Actualizado con guion del nuevo diseño |
+| `CHANGELOG_MVP.md` | Este archivo |
 
-| Archivo | Cambio | Notas |
-|---|---|---|
-| `index.html` | Reescrito | Carga solo `styles.css` y `app.js`. Se eliminaron scripts legacy. |
-| `styles.css` | Reescrito | Nuevo diseño sobrio, responsive, tokens consistentes, estados de foco y contraste. |
-| `app.js` | Reescrito | Nueva aplicación con dashboard, 6 etapas, ciclo Copilot-Devin, trazabilidad, evidencias y prototipo navegable. |
-| `server.js` | Sin cambios funcionales | Se mantiene como servidor de desarrollo. |
-| `package.json` | Sin cambios | Scripts `start` y `test` existentes. |
-| `README.md` | Pendiente de actualización | Se deja para actualización futura. |
+## Funciones REAL / SIMULADO / PENDIENTE
 
-### Archivos legacy renombrados (preservados como punto de retorno)
+- **REAL:** Servidor Express, localStorage, renderizado responsive, foco de teclado, descargas Blob, sintaxis JS válida.
+- **SIMULADO:** Toda la lógica de negocio, datos de CBS Clearing, contratos Copilot-Devin, hallazgos, entregables, motor, diagramas, pruebas.
+- **PENDIENTE:** Integración con backend Java real, persistencia de proyectos, exportación productiva.
 
-- `app.js` → `app-legacy.js`
-- `styles.css` → `styles-legacy.css`
-- `index.html` → `index-legacy.html`
+## Pruebas realizadas
 
-### Documentación nueva en raíz
+- `node --check app.js` ✅
+- `npm start` ✅
+- Capturas verificadas de login, Génesis, Entregables, Motor, Kanban, Business Model (modelo/entidades/diagramas) y Go-Fabric!.
 
-- `IMPLEMENTATION_STATUS.md`: inventario de capacidades con etiquetas REAL / SIMULADO / PENDIENTE.
-- `DEMO_WALKTHROUGH.md`: guion de demo de 5-7 minutos.
-- `CHANGELOG_MVP.md`: este archivo.
+## Riesgos y limitaciones
 
-### Backend (`backend/`)
-
-- Sin cambios en este MVP. Queda pendiente la integración real.
-
-## Funcionalidades reutilizadas
-
-- Servidor Express de desarrollo (`server.js`).
-- Persistencia local mediante `localStorage`.
-- Estrategia de exportación mediante `Blob` y descarga del navegador.
-
-## Funcionalidades nuevas
-
-- Dashboard con proyecto demo, estado de etapas y tabla de conexiones.
-- Navegación de seis etapas con barra de progreso.
-- Pantallas de Discovery, Analysis, Genesis, Implementation, Validation y Closure.
-- Ciclo Copilot-Devin con contratos de tarea, hallazgos e iteración focalizada.
-- Trazabilidad básica con IDs estables (AF-REQ, AF-TASK, AF-FIND, etc.) y grafo de relaciones.
-- Prototipo navegable de 4 pantallas con comentarios y solicitudes de cambio.
-- Caso demo ficticio de gestión de solicitudes internas.
-- Etiquetas visibles REAL / SIMULADO / PENDIENTE.
-
-## Funcionalidades pendientes
-
-- Integración con backend Java real.
-- Exportación de paquete ZIP (se ofrece JSON/Markdown individual en demo).
-- Pruebas automatizadas del nuevo frontend.
-- Editor de arquitectura interactivo (conservado en `app-legacy.js` pero no conectado).
-
-## Cómo iniciar
-
-```bash
-cd frontend-classic
-npm start
-```
-
-Abrir `http://localhost:3000`.
-
-## Notas de seguridad
-
-- No se ejecutan acciones reales contra sistemas externos desde el modo demo.
-- No se almacenan secretos ni API keys en frontend.
-- Los datos del demo se guardan solo en `localStorage` del navegador.
+- Backend Java no integrado.
+- Los datos son ilustrativos y no representan hallazgos reales de repositorio.
+- Editor de diagramas es visualmente representativo; no permite edición real en demo.
