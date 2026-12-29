@@ -9,7 +9,7 @@
   "scripts": {
     "start": "node server.js",
     "start:win": "node server.js",
-    "test": "node -e \"console.log('OK')\""
+    "test": "node --test tests/proxy.test.js"
   },
   "keywords": [],
   "author": "",
