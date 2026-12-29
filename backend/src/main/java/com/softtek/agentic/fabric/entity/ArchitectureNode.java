@@ -32,7 +32,9 @@ public class ArchitectureNode {
     @Column(length = 2000)
     private String responsibilities;
 
+    @Column(name = "position_x")
     private Double positionX;
+    @Column(name = "position_y")
     private Double positionY;
 
     @Enumerated(EnumType.STRING)

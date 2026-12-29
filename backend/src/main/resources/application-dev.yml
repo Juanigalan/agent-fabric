@@ -6,13 +6,18 @@ spring:
     driver-class-name: org.h2.Driver
   jpa:
     hibernate:
-      ddl-auto: create-drop
+      # Solo prueba Cloud Run con H2: el esquema lo crea Flyway (db/migration-h2).
+      # Hibernate 'validate' falla porque las entidades usan columnDefinition 'jsonb' (PostgreSQL)
+      # y H2 crea columnas JSON. No afecta a PostgreSQL (application.yml sigue en validate).
+      ddl-auto: none
     show-sql: false
     properties:
       hibernate:
         dialect: org.hibernate.dialect.H2Dialect
   flyway:
-    enabled: false
+    enabled: true
+    locations: classpath:db/migration-h2
+    baseline-on-migrate: true
 
 security:
   jwt:

@@ -1,0 +1,8 @@
+node_modules
+npm-debug.log
+tests
+*.md
+check_app.py
+create_test_docx.py
+Dockerfile
+.dockerignore

@@ -10,7 +10,7 @@ const API = (function () {
       ...opts,
       headers: {
         'Content-Type': 'application/json',
-        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        ...(token ? { 'X-App-Token': token } : {}),
         ...(opts.headers || {})
       }
     });
@@ -354,7 +354,7 @@ const API = (function () {
       const url = `${API_URL}/ai/analyze-architecture-image/${currentRevisionId}`;
       const res = await fetch(url, {
         method: 'POST',
-        headers: token ? { Authorization: `Bearer ${token}` } : {},
+        headers: token ? { 'X-App-Token': token } : {},
         body: formData
       });
       if (res.status === 401) {

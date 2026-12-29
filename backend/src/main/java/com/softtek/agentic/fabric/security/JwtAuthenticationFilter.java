@@ -57,6 +57,12 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     }
 
     private String extractToken(HttpServletRequest request) {
+        // En Cloud Run privado, Authorization lo usa la identidad de Google (gcloud proxy / IAM),
+        // por eso el JWT de la aplicación viaja en X-App-Token.
+        String appToken = request.getHeader("X-App-Token");
+        if (StringUtils.hasText(appToken)) {
+            return appToken;
+        }
         String bearer = request.getHeader("Authorization");
         if (StringUtils.hasText(bearer) && bearer.startsWith("Bearer ")) {
             return bearer.substring(7);
