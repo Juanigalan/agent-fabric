@@ -189,7 +189,7 @@ public class ExportService {
     }
 
     private String buildArchitectureDiagram(Revision revision) {
-        return architectureDiagramRepository.findByRevisionId(revision.getId())
+        return architectureDiagramRepository.findTopByRevisionIdOrderByVersionDesc(revision.getId())
                 .map(d -> {
                     try {
                         return objectMapper.writeValueAsString(Map.of("nodes", d.getNodes(), "edges", d.getEdges(), "version", d.getVersion()));
